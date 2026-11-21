@@ -1,0 +1,14 @@
+use vendor::skimmer::skimmer;
+
+fn main() {
+    let counts = [4, 0, 0, 4];
+    let expected_even = 1.0;
+    let tolerance = 0.1;
+    let result = skimmer_characterize(counts, expected_even, tolerance);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

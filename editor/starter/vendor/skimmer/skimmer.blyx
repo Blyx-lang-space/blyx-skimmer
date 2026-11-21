@@ -1,0 +1,57 @@
+use bitparity;
+use shotmargins;
+
+fn skimmer_absolute(value: f64) -> f64 {
+    if value < 0.0 {
+        return - value;
+    }
+    value
+}
+
+fn skimmer_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn skimmer_counts(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn skimmer_compute(counts: vector, expected_even: f64, tolerance: f64) -> vector {
+    let joint = bitparity_measure(counts);
+    let margins = shotmargins_bits(counts);
+    if len(joint) == 0 || len(margins) == 0 {
+        return [];
+    }
+    let mut good = 0;
+    if skimmer_absolute(at(joint, 0) - expected_even) <= tolerance {
+        good = 1;
+    }
+    [at(joint, 2), at(margins, 0), at(margins, 1), good]
+}
+
+// Compare parity and marginal balance in two-bit shot data.
+// Returns [parity expectation, left-one frequency, right-one frequency, parity matches target]. A single measurement basis characterizes this histogram only.
+pub fn skimmer_characterize(counts: vector, expected_even: f64, tolerance: f64) -> vector {
+    if !skimmer_counts(counts) { return []; }
+    if !(expected_even >= 0.0 && expected_even <= 1.0) { return []; }
+    if !(tolerance >= 0.0 && tolerance <= 1.0) { return []; }
+    let result = skimmer_compute(counts, expected_even, tolerance);
+    if !skimmer_finite(result) { return []; }
+    result
+}
