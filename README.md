@@ -1,0 +1,93 @@
+<img src="assets/logo.png" width="112" height="112" alt="Skimmer logo">
+
+# Skimmer
+
+Compare parity and marginal balance in two-bit shot data. This Blyx workflow framework is part of the quantum computing collection.
+
+Balanced single-bit frequencies can mask different joint outcomes. Inspect parity alongside both marginals. [IBM Quantum, multiple systems](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-skimmer.git
+cd blyx-skimmer
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-skimmer) · [Package page](https://www.blyx-lang.space/packages/skimmer) · [Handbook](https://doc.blyx-lang.space/guide/skimmer)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-skimmer.git vendor/skimmer
+```
+
+```blyx
+use vendor::skimmer::skimmer;
+
+fn main() {
+    let counts = [4, 0, 0, 4];
+    let expected_even = 1.0;
+    let tolerance = 0.1;
+    let result = skimmer_characterize(counts, expected_even, tolerance);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+1
+0.5
+0.5
+1
+```
+
+## API
+
+`skimmer_characterize(counts, expected_even, tolerance)`
+
+Returns [parity expectation, left-one frequency, right-one frequency, parity matches target]. A single measurement basis characterizes this histogram only. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| counts | Vector of values, each a nonnegative exact integer |
+| expected_even | A probability in [0,1] |
+| tolerance | A probability in [0,1] |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "4,0,0,4" 1 0.1
+```
+
+## Libraries
+
+- [BitParity](https://github.com/Rahulchaube1/blyx-bitparity/tree/v0.1.0) — Measure even/odd parity from a two-bit measurement histogram.
+- [ShotMargins](https://github.com/Rahulchaube1/blyx-shotmargins/tree/v0.1.0) — Extract both individual bit frequencies from joint two-bit shots.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-skimmer/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).
