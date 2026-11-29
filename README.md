@@ -6,6 +6,9 @@ Compare parity and marginal balance in two-bit shot data. This Blyx workflow fra
 
 Balanced single-bit frequencies can mask different joint outcomes. Inspect parity alongside both marginals. [IBM Quantum, multiple systems](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-skimmer](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-skimmer.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-skimmer)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-skimmer** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-skimmer-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/skimmer#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-skimmer-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-skimmer-starter-0.1.0.zip)
