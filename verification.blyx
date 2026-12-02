@@ -1,0 +1,36 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use skimmer;
+
+fn skimmer_verification_matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+pub fn skimmer_verify_install() -> i64 {
+    let infinity = 1.0e300 * 1.0e300;
+    if !(skimmer_verification_matches(skimmer_characterize([4, 0, 0, 4], 1.0, 0.1), [1, 0.5, 0.5, 1])) { return 1; }
+    if !(skimmer_verification_matches(skimmer_characterize([2, 2, 2, 2], 1.0, 0.1), [0, 0.5, 0.5, 0])) { return 2; }
+    if !(skimmer_verification_matches(skimmer_characterize([0, 0, 0, 0], 1.0, 0.1), [])) { return 3; }
+    if !(skimmer_verification_matches(skimmer_characterize([infinity], 1.0, 0.1), [])) { return 4; }
+    if !(skimmer_verification_matches(skimmer_characterize([4, 0, 0, 4], infinity, 0.1), [])) { return 5; }
+    if !(skimmer_verification_matches(skimmer_characterize([4, 0, 0, 4], 1.0, infinity), [])) { return 6; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn skimmer_check_name(code: i64) -> str {
+    if code == 1 { return "skimmer_characterize([4, 0, 0, 4], 1.0, 0.1) should match [1, 0.5, 0.5, 1]"; }
+    if code == 2 { return "skimmer_characterize([2, 2, 2, 2], 1.0, 0.1) should match [0, 0.5, 0.5, 0]"; }
+    if code == 3 { return "skimmer_characterize([0, 0, 0, 0], 1.0, 0.1) should match []"; }
+    if code == 4 { return "skimmer_characterize([infinity], 1.0, 0.1) should match []"; }
+    if code == 5 { return "skimmer_characterize([4, 0, 0, 4], infinity, 0.1) should match []"; }
+    if code == 6 { return "skimmer_characterize([4, 0, 0, 4], 1.0, infinity) should match []"; }
+    ""
+}
