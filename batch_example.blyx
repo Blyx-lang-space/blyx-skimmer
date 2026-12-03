@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(skimmer_batch_header());
+    println!(skimmer_batch_record("4,0,0,4\t1.0\t0.1"));
+    println!(skimmer_batch_record("2,2,2,2\t1.0\t0.1"));
+}

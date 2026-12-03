@@ -1,0 +1,44 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use skimmer;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn skimmer_batch_header() -> str { "counts\texpected_even\ttolerance" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn skimmer_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 3 { return [-1]; }
+    let raw_counts = text_trim(args_at(fields, 0));
+    let counts = batch_numbers(raw_counts);
+    if len(counts) == 0 && raw_counts != "[]" { return [1]; }
+    let raw_expected_even = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_expected_even) { return [2]; }
+    let expected_even = text_number(raw_expected_even);
+    let raw_tolerance = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_tolerance) { return [3]; }
+    let tolerance = text_number(raw_tolerance);
+    let result = skimmer_characterize(counts, expected_even, tolerance);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
