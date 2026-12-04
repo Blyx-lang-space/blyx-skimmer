@@ -1,0 +1,3 @@
+trace_id	tolerance	expected_even	counts
+request-42	0.1	1.0	4,0,0,4
+request-42	0.1	1.0	2,2,2,2

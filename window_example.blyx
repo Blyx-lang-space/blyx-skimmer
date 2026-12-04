@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = skimmer_bind_columns("trace_id\ttolerance\texpected_even\tcounts");
+    let result = skimmer_bound_record(binding, "request-42\t0.1\t1.0\t4,0,0,4");
+    println!("Bound result");
+    println!(result);
+}
