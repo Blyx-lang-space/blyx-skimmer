@@ -19,4 +19,12 @@ fn main() {
     if args_len(skimmer_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(skimmer_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(skimmer_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = skimmer_bind_columns("﻿counts\texpected_even\ttolerance");
+    let clean = skimmer_bind_columns("counts\texpected_even\ttolerance");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = skimmer_bound_record(exported, "4,0,0,4\t1.0\t0.1");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(skimmer_bind_columns("counts\t﻿expected_even\ttolerance")) != 0 { process_exit(43); }
+    if args_len(skimmer_bind_columns("﻿﻿counts\texpected_even\ttolerance")) != 0 { process_exit(44); }
 }
